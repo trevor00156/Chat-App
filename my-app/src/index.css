@@ -1,0 +1,514 @@
+/* src/index.css — clean, responsive, mobile-first CSS for Yappers */
+
+/* ===== Reset & base ===== */
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+  background: linear-gradient(
+    180deg,
+    #060826,
+    #0b1220
+  ); /* dark outer background */
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  color: #0f1724;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* ===== Design tokens ===== */
+:root {
+  --card-bg: #ffffff;
+  --accent: #6366f1;
+  --muted: #94a3b8;
+  --input-bg: #111827;
+  --max-width: 1040px;
+  --radius: 14px;
+}
+
+/* ===== App container & card ===== */
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+}
+
+.app-card {
+  width: 100%;
+  max-width: var(--max-width);
+  height: calc(100vh - 28px);
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(2, 6, 23, 0.55);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Header ===== */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  margin-left: -145px;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.brand .logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(180deg, var(--accent), #4f46e5);
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.14);
+}
+
+/* header buttons */
+.header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ===== App body: sidebar + chat ===== */
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0; /* allow children to scroll correctly */
+}
+
+/* Sidebar */
+.sidebar {
+  width: 320px;
+  max-width: 320px;
+  background: var(--card-bg);
+  border-right: 1px solid rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sidebar .search {
+  padding: 12px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+}
+.sidebar .search input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  outline: none;
+  background: #f8fafc;
+}
+.conversations {
+  overflow: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.conv-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.06s;
+}
+.conv-item:hover {
+  background: #f7f8fb;
+  transform: translateY(-1px);
+}
+.conv-item.active {
+  background: rgba(99, 102, 241, 0.08);
+}
+.conv-item .avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(180deg, var(--accent), #4f46e5);
+}
+
+/* Chat area */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.chat-top {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.chat-messages {
+  flex: 1;
+  overflow: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.01), transparent);
+}
+
+/* Message bubbles */
+.msg {
+  max-width: 78%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgba(2, 6, 23, 0.04);
+  word-break: break-word;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.msg.me {
+  margin-left: auto;
+  background: linear-gradient(180deg, var(--accent), #4f46e5);
+  color: white;
+  border-bottom-right-radius: 6px;
+}
+.msg.them {
+  margin-right: auto;
+  background: #fff;
+  color: #0f1724;
+  border-bottom-left-radius: 6px;
+}
+.msg .meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+/* Input bar */
+.chat-input {
+  display: flex;
+  gap: 8px;
+  padding: 14px;
+  align-items: center;
+  border-top: 1px solid rgba(15, 23, 42, 0.04);
+  background: transparent;
+}
+.chat-input .input {
+  flex: 1;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: var(--input-bg);
+  color: #fff;
+  outline: none;
+}
+.chat-input .send-btn {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), #4f46e5);
+  color: white;
+  border: none;
+  cursor: pointer;
+  min-width: 64px;
+}
+
+/* Profile modal */
+.profile-modal .modal-panel {
+  width: min(480px, 94vw);
+  border-radius: 12px;
+  background: var(--card-bg);
+  padding: 16px;
+}
+
+/* Scrollbar */
+.sidebar .conversations::-webkit-scrollbar,
+.chat-messages::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.sidebar .conversations::-webkit-scrollbar-thumb,
+.chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.06);
+  border-radius: 8px;
+}
+
+/* ===== Mobile responsive tweaks ===== */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 700px;
+    max-width: 700px;
+  }
+  :root {
+    --max-width: 900px;
+  }
+}
+
+@media (max-width: 120px) {
+  .app-card {
+    height: 100vh;
+    border-radius: 10px;
+  }
+  /* sidebar becomes hidden off-canvas; add .open to slide in */
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: var(--header-height, 64px);
+    bottom: 0;
+    z-index: 60;
+    transform: translateX(-110%);
+    transition: transform 220ms ease;
+    box-shadow: 12px 0 40px rgba(2, 6, 23, 0.35);
+    background: var(--card-bg);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .app-header {
+    padding: 10px 12px;
+  }
+  .brand .logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .chat-top {
+    padding: 10px;
+  }
+  .chat-messages {
+    padding: 12px;
+    gap: 10px;
+  }
+  .msg {
+    font-size: 15px;
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+  .chat-input {
+    padding: 10px 12px;
+    position: sticky;
+    bottom: env(safe-area-inset-bottom);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+    z-index: 30;
+  }
+  .chat-input .input {
+    min-height: 46px;
+  }
+  .chat-input .send-btn {
+    min-width: 56px;
+    padding: 9px 12px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 200px) {
+  .sidebar {
+    width: 85vw;
+  }
+  .brand .logo {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  .msg {
+    font-size: 14px;
+    max-width: 90px;
+  }
+}
+
+/* Accessibility */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Extreme-narrow / tiny-device safety (e.g. 200px wide) ---------- */
+
+/* Always allow flex items to shrink */
+.app-root,
+.app-card,
+.app-body,
+.chat-area,
+.sidebar,
+.conversations,
+.chat-messages,
+.flex-1 {
+  min-width: 0 !important;
+  box-sizing: border-box;
+}
+
+/* Ensure the card never exceeds container */
+.app-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+/* Make message bubbles completely responsive */
+.msg,
+.max-w-\[72\%\],
+.max-w-\[80\%\],
+.max-w-\[88\%\],
+.max-w-\[100\%\],
+.public-message, /* in case you have custom classes */
+.chat-bubble {
+  max-width: 100% !important;
+  width: auto !important;
+  box-sizing: border-box !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  white-space: normal !important;
+  margin-right: -15px;
+}
+
+/* Prevent avatars from forcing width — hide when tiny */
+.avatar,
+.w-9,
+.w-10,
+.w-11,
+.w-14,
+.brand .logo {
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: 36px !important;
+  height: auto !important;
+  display: inline-block !important;
+}
+
+/* Hide decorative elements when extremely narrow */
+@media (max-width: 260px) {
+  /* hide avatars to reclaim space */
+  .avatar,
+  .brand .logo,
+  .w-9,
+  .w-10,
+  .w-11,
+  .w-14 {
+    display: none !important;
+  }
+
+  /* shave paddings/margins */
+  header,
+  .app-header,
+  .chat-top,
+  .chat-messages,
+  .chat-input,
+  form {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    margin: 0 !important;
+  }
+
+  /* smaller gaps */
+  .app-card .flex,
+  .header-actions,
+  .brand {
+    gap: 6px !important;
+  }
+
+  /* shrink input & button */
+  .chat-input .input,
+  form input {
+    padding: 8px 10px !important;
+    min-height: 36px !important;
+    font-size: 13px !important;
+  }
+  .chat-input .send-btn,
+  form button {
+    padding: 8px 10px !important;
+    min-width: 44px !important;
+    font-size: 13px !important;
+  }
+
+  /* shrink message font */
+  .msg,
+  .public-message,
+  .chat-bubble {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    padding: 8px 10px !important;
+    border-radius: 10px !important;
+  }
+
+  /* if you have side-by-side elements, stack them vertically */
+  .flex-row,
+  .items-center {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  /* be defensive against 100vw usages */
+  * {
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+
+/* Micro rule: force break for long tokens (URLs/emojis) */
+.msg,
+.chat-messages,
+.conv-item {
+  word-break: break-word !important;
+  hyphens: auto !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Final safety for any element accidentally wider than container */
+html,
+body,
+#root {
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+}
+
+.app-card header {
+  margin-left: -14px;
+}
+
+.gap-3 {
+  gap: 0px;
+}
+
+.gap-4 {
+  gap: 1rem;
+  margin-left: -15px;
+}
+
+
+
+
+.text-lg {
+    font-size: 1.325rem;
+    line-height: 1.75rem;
+    margin-left: 10px ;
+}
